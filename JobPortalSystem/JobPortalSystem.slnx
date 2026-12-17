@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="AdminService/AdminService.csproj" />
+  <Project Path="ApiGateway/ApiGateway.csproj" />
+  <Project Path="ApplicationService/ApplicationService.csproj" />
+  <Project Path="IdentityService\IdentityService.csproj" />
+  <Project Path="JobCatalogService/JobCatalogService.csproj" />
+  <Project Path="NotificationService/NotificationService.csproj" />
+  <Project Path="PaymentService/PaymentService.csproj" />
+  <Project Path="ResumeService/ResumeService.csproj" />
+</Solution>

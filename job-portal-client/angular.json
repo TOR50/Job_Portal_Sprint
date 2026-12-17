@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "cli": { "packageManager": "npm" },
+  "newProjectRoot": "projects",
+  "projects": {
+    "job-portal-client": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [{ "glob": "**/*", "input": "public" }],
+            "styles": ["src/styles.css"]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+                { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+              ],
+              "outputHashing": "all"
+            },
+            "development": { "optimization": false, "extractLicenses": false, "sourceMap": true }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": { "port": 4203 },
+          "configurations": {
+            "production": { "buildTarget": "job-portal-client:build:production" },
+            "development": { "buildTarget": "job-portal-client:build:development" }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": { "builder": "@angular/build:unit-test" }
+      }
+    },
+    "admin-app": {
+      "projectType": "application",
+      "root": "projects/admin-app",
+      "sourceRoot": "projects/admin-app/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/admin-app",
+            "index": "projects/admin-app/src/index.html",
+            "browser": "projects/admin-app/src/main.ts",
+            "tsConfig": "projects/admin-app/tsconfig.app.json",
+            "assets": [
+              { "glob": "**/*", "input": "projects/admin-app/public" },
+              { "glob": "**/*", "input": "public/images", "output": "images" }
+            ],
+            "styles": ["projects/admin-app/src/styles.css"],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+                { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+              ],
+              "outputHashing": "all"
+            },
+            "development": { "optimization": false, "extractLicenses": false, "sourceMap": true }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": { "port": 4200, "proxyConfig": "projects/admin-app/proxy.conf.json" },
+          "configurations": {
+            "production": { "buildTarget": "admin-app:build:production" },
+            "development": { "buildTarget": "admin-app:build:development" }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "jobseeker-app": {
+      "projectType": "application",
+      "root": "projects/jobseeker-app",
+      "sourceRoot": "projects/jobseeker-app/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/jobseeker-app",
+            "index": "projects/jobseeker-app/src/index.html",
+            "browser": "projects/jobseeker-app/src/main.ts",
+            "tsConfig": "projects/jobseeker-app/tsconfig.app.json",
+            "assets": [
+              { "glob": "**/*", "input": "projects/jobseeker-app/public" },
+              { "glob": "**/*", "input": "public/images", "output": "images" }
+            ],
+            "styles": ["projects/jobseeker-app/src/styles.css"],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+                { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+              ],
+              "outputHashing": "all"
+            },
+            "development": { "optimization": false, "extractLicenses": false, "sourceMap": true }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": { "port": 4201, "proxyConfig": "projects/jobseeker-app/proxy.conf.json" },
+          "configurations": {
+            "production": { "buildTarget": "jobseeker-app:build:production" },
+            "development": { "buildTarget": "jobseeker-app:build:development" }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "recruiter-app": {
+      "projectType": "application",
+      "root": "projects/recruiter-app",
+      "sourceRoot": "projects/recruiter-app/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/recruiter-app",
+            "index": "projects/recruiter-app/src/index.html",
+            "browser": "projects/recruiter-app/src/main.ts",
+            "tsConfig": "projects/recruiter-app/tsconfig.app.json",
+            "assets": [
+              { "glob": "**/*", "input": "projects/recruiter-app/public" },
+              { "glob": "**/*", "input": "public/images", "output": "images" }
+            ],
+            "styles": ["projects/recruiter-app/src/styles.css"],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
+                { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
+              ],
+              "outputHashing": "all"
+            },
+            "development": { "optimization": false, "extractLicenses": false, "sourceMap": true }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": { "port": 4202, "proxyConfig": "projects/recruiter-app/proxy.conf.json" },
+          "configurations": {
+            "production": { "buildTarget": "recruiter-app:build:production" },
+            "development": { "buildTarget": "recruiter-app:build:development" }
+          },
+          "defaultConfiguration": "development"
+        }
+      }
+    },
+    "shared": {
+      "projectType": "library",
+      "root": "projects/shared",
+      "sourceRoot": "projects/shared/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/shared/ng-package.json",
+            "tsConfig": "projects/shared/tsconfig.lib.json"
+          },
+          "configurations": {
+            "production": {},
+            "development": {}
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    }
+  }
+}

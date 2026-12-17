@@ -1,0 +1,48 @@
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">
+      Where Talent<br>
+      <span class="grad">Becomes Legend.</span>
+    </h1>
+    <p class="hero-sub">
+      A premier tech-focused marketplace connecting top-tier engineering, design,
+      and product talent with opportunities that shape the future.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-hero-primary" href="http://localhost:4201/register">Find Your Next Role</a>
+      <a class="btn-hero-secondary" href="http://localhost:4202/register">Post a Job — It's Free</a>
+    </div>
+  </div>
+</section>
+
+<!-- Pathways -->
+<section class="pathways">
+  <div class="pathways-header reveal">
+    <p class="section-eyebrow">Select Your Pathway</p>
+    <h2 class="section-heading">Built for every side<br>of the hiring equation</h2>
+    <p class="pathways-sub">Whether you're building a team or finding your next role, we have you covered.</p>
+  </div>
+  <div class="cards-grid">
+    @for (card of pathways(); track card.id) {
+      <div class="pathway-card reveal" [class.d1]="$index === 0" [class.d2]="$index === 1" [class.d3]="$index === 2">
+        <img [src]="card.image" [alt]="card.title" class="card-image" loading="lazy">
+        <div class="card-content">
+          <p class="card-label">{{ card.subtitle }}</p>
+          <h3 class="card-title">{{ card.title }}</h3>
+          <p class="card-description">{{ card.description }}</p>
+          <div class="card-actions">
+            <a [href]="card.primaryUrl" class="btn btn-primary">{{ card.primaryText }}</a>
+            <a [href]="card.secondaryUrl" class="btn btn-secondary">{{ card.secondaryText }}</a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

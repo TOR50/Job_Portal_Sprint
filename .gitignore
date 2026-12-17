@@ -1,0 +1,28 @@
+# .gitignore for Job Portal project
+
+# .NET core
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+
+# RSA keys — never commit private keys
+**/keys/private.pem
+**/keys/public.pem
+
+# Logs
+**/logs/
+
+# Node.js
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vscode/
+.idea/
+.vs/
+
+# OS files
+.DS_Store
+Thumbs.db

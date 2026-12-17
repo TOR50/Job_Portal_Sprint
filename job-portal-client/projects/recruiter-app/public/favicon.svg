@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9333EA;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7E22CE;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="30" fill="url(#grad)"/>
+  <!-- Briefcase body -->
+  <rect x="16" y="28" width="32" height="22" rx="3" fill="white" opacity="0.95"/>
+  <!-- Briefcase handle -->
+  <path d="M24 28 L24 24 C24 21 27 19 32 19 C37 19 40 21 40 24 L40 28"
+        fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.95"/>
+  <!-- Center divider line -->
+  <line x1="16" y1="36" x2="48" y2="36" stroke="#9333EA" stroke-width="2"/>
+  <!-- Clasp -->
+  <rect x="28" y="33" width="8" height="6" rx="2" fill="#9333EA"/>
+</svg>
